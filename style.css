@@ -1,0 +1,40 @@
+body {
+  text-align: center;
+  background-color: #011f3f;
+  font-family: sans-serif;
+}
+
+h1 {
+  color: white;
+  margin: 20px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 150px 150px;
+  grid-gap: 20px;
+  justify-content: center;
+  margin: 40px auto;
+}
+
+.btn {
+  height: 150px;
+  width: 150px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px #666;
+  transition: opacity 0.2s ease;
+}
+
+.green { background-color: #00a74a; }
+.red   { background-color: #9f0f17; }
+.yellow{ background-color: #fdfd40; }
+.blue  { background-color: #094a8f; }
+
+.pressed {
+  opacity: 0.5;
+}
+
+.game-over {
+  background-color: red;
+}
