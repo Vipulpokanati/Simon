@@ -3,36 +3,44 @@ let gamePattern = [];
 let userClickedPattern = [];
 let started = false;
 let level = 0;
+let gameActive = true; // ✅ flag to control user input
 
 document.addEventListener("keydown", () => {
   if (!started) {
     document.getElementById("level-title").textContent = "Level " + level;
     nextSequence();
     started = true;
+    gameActive = true; // Enable game input
   }
 });
 
 document.querySelectorAll(".btn").forEach((btn) => {
   btn.addEventListener("click", function () {
+    if (!gameActive) return; // ✅ block clicks after wrong answer
+
     const userChosenColor = this.id;
     userClickedPattern.push(userChosenColor);
-    playSound(userChosenColor);
     animatePress(userChosenColor);
     checkAnswer(userClickedPattern.length - 1);
   });
 });
 
 function checkAnswer(currentLevel) {
-  if (gamePattern[currentLevel] === userClickedPattern[currentLevel]) {
+  const userChosenColor = userClickedPattern[currentLevel];
+
+  if (gamePattern[currentLevel] === userChosenColor) {
+    playSound(userChosenColor); // ✅ only play sound if correct
+
     if (userClickedPattern.length === gamePattern.length) {
       setTimeout(() => {
         nextSequence();
       }, 1000);
     }
   } else {
-    playSound("wrong");
+    playSound("wrong"); // ✅ only this sound plays on error
+    gameActive = false; // ✅ disable further clicks
     document.body.classList.add("game-over");
-    document.getElementById("level-title").textContent = "Game Over, Press A Key to Restart";
+    document.getElementById("level-title").textContent = "Game Over, Press Any Key to Restart";
 
     setTimeout(() => {
       document.body.classList.remove("game-over");
@@ -54,6 +62,7 @@ function nextSequence() {
   const selectedButton = document.getElementById(randomChosenColor);
   selectedButton.classList.add("pressed");
   setTimeout(() => selectedButton.classList.remove("pressed"), 200);
+
   playSound(randomChosenColor);
 }
 
@@ -65,6 +74,7 @@ function animatePress(color) {
 
 function playSound(name) {
   const audio = new Audio("sounds/" + name + ".mp3");
+  audio.currentTime = 0;
   audio.play();
 }
 
@@ -72,4 +82,6 @@ function startOver() {
   level = 0;
   gamePattern = [];
   started = false;
+  gameActive = true; // ✅ re-enable input on restart
 }
+
